@@ -2,6 +2,18 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   {
+    slug: "upkeep",
+    name: "Upkeep",
+    shortDescription:
+      "Offline care for what you own — assets, maintenance schedules, reminders, and a light service record.",
+    fullDescription:
+      "Upkeep is a personal ownership / life-care OS. Track the things and commitments that matter — a car, boiler, passport, tax deadline — with explicit due dates and calendar repeats. Home shows what needs attention; an optional daily digest reminds you without task spam. Completing work can log notes, cost, and who did it, with a simple spend rollup on History. Data stays on your device; export a JSON backup anytime. Premium cloud sync is planned later — the free core remains a complete local app.",
+    image: "/projects/upkeep.svg",
+    imageAlt: "Upkeep app preview",
+    tags: ["Android", "Flutter", "Productivity"],
+    status: "in-development",
+  },
+  {
     slug: "flowbit",
     name: "Flowbit",
     shortDescription:

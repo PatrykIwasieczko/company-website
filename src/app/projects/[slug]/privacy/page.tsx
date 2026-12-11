@@ -6,6 +6,10 @@ import {
   FlowbitPrivacyPolicy,
   flowbitPrivacyMeta,
 } from "@/content/legal/flowbit-privacy";
+import {
+  UpkeepPrivacyPolicy,
+  upkeepPrivacyMeta,
+} from "@/content/legal/upkeep-privacy";
 import { getAllProjectSlugs, getProjectBySlug } from "@/content/projects";
 import { siteContent } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -24,6 +28,13 @@ export async function generateMetadata({ params }: LegalPageProps) {
 
   if (!project) {
     return { title: "Privacy Policy" };
+  }
+
+  if (slug === "upkeep") {
+    return {
+      title: upkeepPrivacyMeta.title,
+      description: upkeepPrivacyMeta.description,
+    };
   }
 
   if (slug === "flowbit") {
@@ -45,6 +56,31 @@ export default async function ProjectPrivacyPage({ params }: LegalPageProps) {
 
   if (!project) {
     notFound();
+  }
+
+  if (slug === "upkeep") {
+    return (
+      <div className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
+        <Link
+          href={`/projects/${project.slug}`}
+          className={cn(
+            buttonVariants({ variant: "ghost", size: "sm" }),
+            "mb-8",
+          )}
+        >
+          ← Back to {project.name}
+        </Link>
+
+        <h1 className="text-3xl font-semibold tracking-tight">
+          Privacy Policy for Upkeep
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Last updated: {upkeepPrivacyMeta.lastUpdated}
+        </p>
+
+        <UpkeepPrivacyPolicy />
+      </div>
+    );
   }
 
   if (slug === "flowbit") {

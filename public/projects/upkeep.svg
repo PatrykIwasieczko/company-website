@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#12161F"/>
+  <rect x="40" y="40" width="720" height="370" rx="24" fill="#1C2230"/>
+  <rect x="280" y="120" width="240" height="160" rx="20" stroke="#1B4DD8" stroke-width="6" fill="#242B3A"/>
+  <path d="M340 200h40v40h-40zM380 160h40v80h-40zM420 180h40v60h-40z" fill="#9DB5FF"/>
+  <circle cx="520" cy="150" r="18" fill="#1B4DD8"/>
+  <path d="M512 150l6 6 12-14" stroke="#EEF1F8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="200" y="310" width="120" height="12" rx="6" fill="#2E3648"/>
+  <rect x="340" y="310" width="120" height="12" rx="6" fill="#1B4DD8"/>
+  <rect x="480" y="310" width="120" height="12" rx="6" fill="#2E3648"/>
+  <text x="400" y="380" text-anchor="middle" fill="#A8B0C0" font-family="system-ui, sans-serif" font-size="28" font-weight="600">Upkeep</text>
+</svg>
