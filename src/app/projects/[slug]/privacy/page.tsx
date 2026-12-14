@@ -7,6 +7,10 @@ import {
   flowbitPrivacyMeta,
 } from "@/content/legal/flowbit-privacy";
 import {
+  NoWezZgadnijPrivacyPolicy,
+  noWezZgadnijPrivacyMeta,
+} from "@/content/legal/no-wez-zgadnij-privacy";
+import {
   UpkeepPrivacyPolicy,
   upkeepPrivacyMeta,
 } from "@/content/legal/upkeep-privacy";
@@ -41,6 +45,13 @@ export async function generateMetadata({ params }: LegalPageProps) {
     return {
       title: flowbitPrivacyMeta.title,
       description: flowbitPrivacyMeta.description,
+    };
+  }
+
+  if (slug === "no-wez-zgadnij") {
+    return {
+      title: noWezZgadnijPrivacyMeta.title,
+      description: noWezZgadnijPrivacyMeta.description,
     };
   }
 
@@ -104,6 +115,31 @@ export default async function ProjectPrivacyPage({ params }: LegalPageProps) {
         </p>
 
         <FlowbitPrivacyPolicy />
+      </div>
+    );
+  }
+
+  if (slug === "no-wez-zgadnij") {
+    return (
+      <div className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
+        <Link
+          href={`/projects/${project.slug}`}
+          className={cn(
+            buttonVariants({ variant: "ghost", size: "sm" }),
+            "mb-8",
+          )}
+        >
+          ← Back to {project.name}
+        </Link>
+
+        <h1 className="text-3xl font-semibold tracking-tight">
+          Privacy Policy for No weź zgadnij
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Last updated: {noWezZgadnijPrivacyMeta.lastUpdated}
+        </p>
+
+        <NoWezZgadnijPrivacyPolicy />
       </div>
     );
   }
