@@ -1,10 +1,12 @@
 import Link from "next/link";
 
-import { siteContent } from "@/content/site";
 import { Separator } from "@/components/ui/separator";
+import { getSiteContent, getUiCopy } from "@/content/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 
-export function Footer() {
-  const { footer, company, owner } = siteContent;
+export function Footer({ locale }: { locale: Locale }) {
+  const { footer, company, owner } = getSiteContent(locale);
+  const ui = getUiCopy(locale);
 
   return (
     <footer className="border-t border-border/60 bg-muted/30">
@@ -12,20 +14,21 @@ export function Footer() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-medium">{company.name}</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {owner.email}
-            </p>
+            <p className="mt-1 text-sm text-muted-foreground">{owner.email}</p>
           </div>
 
           <nav className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-            <Link href="/privacy" className="transition-colors hover:text-foreground">
-              Privacy Policy
+            <Link
+              href={localePath(locale, "/privacy")}
+              className="transition-colors hover:text-foreground"
+            >
+              {ui.privacyPolicy}
             </Link>
             <a
               href={`mailto:${owner.email}`}
               className="transition-colors hover:text-foreground"
             >
-              Email
+              {ui.email}
             </a>
           </nav>
         </div>

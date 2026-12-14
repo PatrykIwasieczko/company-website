@@ -4,24 +4,34 @@ import { notFound } from "next/navigation";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { getAllProjectSlugs, getProjectBySlug } from "@/content/projects";
-import { siteContent } from "@/content/site";
+import {
+  getAllProjectSlugs,
+  getProjectBySlug,
+  getSiteContent,
+  getUiCopy,
+  resolveLocale,
+} from "@/content/i18n";
+import { isLocale, localePath, locales } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type ProjectPageProps = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export function generateStaticParams() {
-  return getAllProjectSlugs().map((slug) => ({ slug }));
+  return locales.flatMap((locale) =>
+    getAllProjectSlugs().map((slug) => ({ locale, slug })),
+  );
 }
 
 export async function generateMetadata({ params }: ProjectPageProps) {
-  const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const { locale: localeParam, slug } = await params;
+  const locale = resolveLocale(localeParam);
+  const project = getProjectBySlug(locale, slug);
+  const ui = getUiCopy(locale);
 
   if (!project) {
-    return { title: "Project not found" };
+    return { title: ui.projectNotFound };
   }
 
   return {
@@ -30,15 +40,17 @@ export async function generateMetadata({ params }: ProjectPageProps) {
   };
 }
 
-const statusLabels = {
-  live: "Live",
-  "in-development": "In development",
-  "coming-soon": "Coming soon",
-} as const;
-
 export default async function ProjectPage({ params }: ProjectPageProps) {
-  const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const { locale: localeParam, slug } = await params;
+
+  if (!isLocale(localeParam)) {
+    notFound();
+  }
+
+  const locale = localeParam;
+  const project = getProjectBySlug(locale, slug);
+  const ui = getUiCopy(locale);
+  const site = getSiteContent(locale);
 
   if (!project) {
     notFound();
@@ -47,10 +59,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <div className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
       <Link
-        href="/#projects"
+        href={localePath(locale, "/#projects")}
         className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "mb-8")}
       >
-        ← Back to projects
+        {ui.backToProjects}
       </Link>
 
       <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-muted">
@@ -65,7 +77,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <Badge variant="secondary">{statusLabels[project.status]}</Badge>
+        <Badge variant="secondary">{ui.status[project.status]}</Badge>
         {project.tags.map((tag) => (
           <Badge key={tag} variant="outline">
             {tag}
@@ -89,36 +101,36 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Get on Google Play
+            {ui.getOnGooglePlay}
           </a>
         )}
       </div>
 
       <div className="mt-12 rounded-xl border border-border/60 bg-muted/30 p-6">
         <h2 className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
-          Legal
+          {ui.legal}
         </h2>
         <div className="mt-4 flex flex-wrap gap-4 text-sm">
           <Link
-            href={`/projects/${project.slug}/privacy`}
+            href={localePath(locale, `/projects/${project.slug}/privacy`)}
             className="text-foreground underline-offset-4 hover:underline"
           >
-            Privacy Policy
+            {ui.privacyPolicy}
           </Link>
           <Link
-            href={`/projects/${project.slug}/terms`}
+            href={localePath(locale, `/projects/${project.slug}/terms`)}
             className="text-foreground underline-offset-4 hover:underline"
           >
-            Terms of Service
+            {ui.termsOfService}
           </Link>
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
-          Questions about {project.name}? Contact{" "}
+          {ui.questionsAbout(project.name)}{" "}
           <a
-            href={`mailto:${siteContent.owner.email}`}
+            href={`mailto:${site.owner.email}`}
             className="text-foreground underline-offset-4 hover:underline"
           >
-            {siteContent.owner.email}
+            {site.owner.email}
           </a>
           .
         </p>

@@ -1,4 +1,5 @@
-import { siteContent } from "@/content/site";
+import { getSiteContent } from "@/content/i18n";
+import type { Locale } from "@/lib/i18n";
 
 const linkClassName =
   "text-foreground underline-offset-4 hover:underline";
@@ -10,8 +11,8 @@ export const upkeepPrivacyMeta = {
     "How Upkeep handles information — local-first ownership data, optional notifications, backups you export, and Firebase crash/diagnostics.",
 } as const;
 
-export function UpkeepPrivacyPolicy() {
-  const { owner } = siteContent;
+export function UpkeepPrivacyPolicy({ locale }: { locale: Locale }) {
+  const { owner } = getSiteContent(locale);
 
   return (
     <div className="mt-10 space-y-8 text-muted-foreground">

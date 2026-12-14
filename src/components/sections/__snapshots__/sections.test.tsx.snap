@@ -184,7 +184,7 @@ exports[`Projects > matches snapshot 1`] = `
       >
         <a
           class="group block h-full"
-          href="/projects/upkeep"
+          href="/en/projects/upkeep"
         >
           <div
             class="group/card flex flex-col gap-(--card-spacing) rounded-xl py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl h-full overflow-hidden border-border/60 bg-card transition-colors hover:border-primary/50"
@@ -264,7 +264,7 @@ exports[`Projects > matches snapshot 1`] = `
         </a>
         <a
           class="group block h-full"
-          href="/projects/flowbit"
+          href="/en/projects/flowbit"
         >
           <div
             class="group/card flex flex-col gap-(--card-spacing) rounded-xl py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl h-full overflow-hidden border-border/60 bg-card transition-colors hover:border-primary/50"
@@ -344,7 +344,7 @@ exports[`Projects > matches snapshot 1`] = `
         </a>
         <a
           class="group block h-full"
-          href="/projects/no-wez-zgadnij"
+          href="/en/projects/no-wez-zgadnij"
         >
           <div
             class="group/card flex flex-col gap-(--card-spacing) rounded-xl py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl h-full overflow-hidden border-border/60 bg-card transition-colors hover:border-primary/50"

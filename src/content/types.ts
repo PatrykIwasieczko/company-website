@@ -50,3 +50,27 @@ export type SiteContent = {
     copyright: string;
   };
 };
+
+export type UiCopy = {
+  contactCta: string;
+  viewProjects: string;
+  getInTouch: string;
+  focusAreas: string;
+  googlePlayPrefix: string;
+  privacyPolicy: string;
+  email: string;
+  backToHome: string;
+  backToProjects: string;
+  backToProject: (name: string) => string;
+  lastUpdated: (date: string) => string;
+  getOnGooglePlay: string;
+  legal: string;
+  termsOfService: string;
+  questionsAbout: (name: string) => string;
+  projectNotFound: string;
+  status: {
+    live: string;
+    "in-development": string;
+    "coming-soon": string;
+  };
+};

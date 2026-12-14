@@ -7,21 +7,21 @@ import { Projects } from "@/components/sections/projects";
 
 describe("Hero", () => {
   it("matches snapshot", () => {
-    const { container } = render(<Hero />);
+    const { container } = render(<Hero locale="en" />);
     expect(container).toMatchSnapshot();
   });
 });
 
 describe("About", () => {
   it("matches snapshot", () => {
-    const { container } = render(<About />);
+    const { container } = render(<About locale="en" />);
     expect(container).toMatchSnapshot();
   });
 });
 
 describe("Projects", () => {
   it("matches snapshot", () => {
-    const { container } = render(<Projects />);
+    const { container } = render(<Projects locale="en" />);
     expect(container).toMatchSnapshot();
   });
 });

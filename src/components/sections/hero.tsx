@@ -1,9 +1,11 @@
-import { siteContent } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
+import { getSiteContent, getUiCopy } from "@/content/i18n";
+import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-export function Hero() {
-  const { company, owner } = siteContent;
+export function Hero({ locale }: { locale: Locale }) {
+  const { company, owner } = getSiteContent(locale);
+  const ui = getUiCopy(locale);
 
   return (
     <section className="border-b border-border/60">
@@ -18,20 +20,17 @@ export function Hero() {
           {company.description}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="#projects"
-            className={cn(buttonVariants({ size: "lg" }))}
-          >
-            View projects
+          <a href="#projects" className={cn(buttonVariants({ size: "lg" }))}>
+            {ui.viewProjects}
           </a>
           <a
             href="#contact"
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "border-border/70 bg-background/30 hover:bg-background/45"
+              "border-border/70 bg-background/30 hover:bg-background/45",
             )}
           >
-            Get in touch
+            {ui.getInTouch}
           </a>
         </div>
       </div>

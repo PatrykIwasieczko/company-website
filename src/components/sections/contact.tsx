@@ -1,9 +1,10 @@
-import { siteContent } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
+import { getSiteContent } from "@/content/i18n";
+import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-export function Contact() {
-  const { contact, owner } = siteContent;
+export function Contact({ locale }: { locale: Locale }) {
+  const { contact, owner } = getSiteContent(locale);
 
   return (
     <section id="contact" className="scroll-mt-16">

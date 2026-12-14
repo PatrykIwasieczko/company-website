@@ -1,8 +1,10 @@
-import { siteContent } from "@/content/site";
 import { Badge } from "@/components/ui/badge";
+import { getSiteContent, getUiCopy } from "@/content/i18n";
+import type { Locale } from "@/lib/i18n";
 
-export function About() {
-  const { about, owner } = siteContent;
+export function About({ locale }: { locale: Locale }) {
+  const { about, owner } = getSiteContent(locale);
+  const ui = getUiCopy(locale);
 
   return (
     <section id="about" className="scroll-mt-16">
@@ -23,7 +25,7 @@ export function About() {
 
           <div>
             <h3 className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
-              Focus areas
+              {ui.focusAreas}
             </h3>
             <ul className="mt-4 space-y-3">
               {about.highlights.map((highlight) => (
@@ -38,7 +40,10 @@ export function About() {
 
         <div className="mt-10 flex flex-wrap gap-2">
           <Badge variant="secondary">{owner.location}</Badge>
-          <Badge variant="outline">Google Play: {owner.googlePlayName}</Badge>
+          <Badge variant="outline">
+            {ui.googlePlayPrefix}
+            {owner.googlePlayName}
+          </Badge>
         </div>
       </div>
     </section>

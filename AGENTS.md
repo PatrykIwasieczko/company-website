@@ -19,8 +19,13 @@ A professional public website for the company — presenting who we are, what we
 
 | Slug | Name | Status |
 |------|------|--------|
+| `upkeep` | Upkeep | in-development |
 | `flowbit` | Flowbit | in-development |
 | `no-wez-zgadnij` | No weź zgadnij | in-development |
+
+### Locales
+
+URL prefixes: `/en` (default) and `/pl`. Unprefixed paths redirect via `src/proxy.ts` using `Accept-Language`. Header has an EN|PL switcher.
 
 ## Tech stack
 
@@ -37,32 +42,43 @@ No database, CMS, GraphQL, or auth. Content lives in TypeScript files under `src
 ```
 src/
 ├── app/
-│   ├── layout.tsx              # Root layout, metadata, dark theme
-│   ├── page.tsx                # Home page (sections)
-│   ├── privacy/page.tsx        # Site-wide privacy
-│   └── projects/[slug]/
-│       ├── page.tsx            # Project detail
-│       ├── privacy/page.tsx    # App privacy policy
-│       └── terms/page.tsx      # App terms of service
+│   ├── layout.tsx                 # Pass-through root layout
+│   ├── [locale]/
+│   │   ├── layout.tsx             # html lang, metadata, Header/Footer
+│   │   ├── page.tsx               # Home page (sections)
+│   │   ├── privacy/page.tsx       # Site-wide privacy
+│   │   └── projects/[slug]/
+│   │       ├── page.tsx           # Project detail
+│   │       ├── privacy/page.tsx   # App privacy policy
+│   │       └── terms/page.tsx     # App terms of service
+│   └── ...
+├── proxy.ts                       # Locale detection + redirect
 ├── components/
-│   ├── layout/                 # Header, Footer
-│   ├── projects/               # ProjectCard
-│   ├── sections/               # Hero, About, Projects, Contact
-│   └── ui/                     # shadcn components
-└── content/
-    ├── site.ts                 # Company, owner, about, contact copy
-    ├── projects.ts             # Project data + slug helpers
-    └── types.ts                # Content TypeScript types
-public/projects/                # Project cover images (SVG placeholders for now)
-.cursor/rules/                  # Cursor-specific always-on rules
+│   ├── layout/                    # Header, Footer, LocaleSwitcher
+│   ├── projects/                  # ProjectCard
+│   ├── sections/                  # Hero, About, Projects, Contact
+│   └── ui/                        # shadcn components
+├── content/
+│   ├── i18n.ts                    # getSiteContent / getProjects / getUiCopy
+│   ├── site/{en,pl}.ts
+│   ├── projects/{en,pl}.ts
+│   ├── ui/{en,pl}.ts
+│   ├── legal/{en,pl}/             # Privacy + terms React content
+│   └── types.ts
+└── lib/i18n.ts                    # Locale helpers
+public/projects/                   # Project cover images
+.cursor/rules/
 ```
 
 ## Content editing
 
 **Always edit content files, not components**, when changing copy or adding projects.
 
-- `src/content/site.ts` — company name, owner info, about text, navigation, footer
-- `src/content/projects.ts` — project entries; adding one auto-creates routes via `generateStaticParams`
+- `src/content/site/{en,pl}.ts` — company name, owner info, about text, navigation, footer
+- `src/content/projects/{en,pl}.ts` — project entries; adding one auto-creates routes via `generateStaticParams`
+- `src/content/ui/{en,pl}.ts` — UI chrome strings
+- `src/content/legal/{en,pl}/` — privacy policies and terms
+- Use `getSiteContent(locale)` / `getProjects(locale)` from `src/content/i18n.ts`
 
 Project type fields: `slug`, `name`, `shortDescription`, `fullDescription`, `image`, `imageAlt`, `tags`, `status`, optional `links.playStore`.
 

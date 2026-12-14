@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import type { Project } from "@/content/types";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -10,12 +9,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-
-const statusLabels: Record<Project["status"], string> = {
-  live: "Live",
-  "in-development": "In development",
-  "coming-soon": "Coming soon",
-};
+import { getUiCopy } from "@/content/i18n";
+import type { Project } from "@/content/types";
+import { localePath, type Locale } from "@/lib/i18n";
 
 const statusVariants: Record<
   Project["status"],
@@ -26,9 +22,20 @@ const statusVariants: Record<
   "coming-soon": "outline",
 };
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  locale,
+}: {
+  project: Project;
+  locale: Locale;
+}) {
+  const ui = getUiCopy(locale);
+
   return (
-    <Link href={`/projects/${project.slug}`} className="group block h-full">
+    <Link
+      href={localePath(locale, `/projects/${project.slug}`)}
+      className="group block h-full"
+    >
       <Card className="h-full overflow-hidden border-border/60 bg-card transition-colors hover:border-primary/50">
         <div className="relative aspect-[16/9] overflow-hidden bg-muted/30">
           <Image
@@ -47,7 +54,7 @@ export function ProjectCard({ project }: { project: Project }) {
               {project.name}
             </CardTitle>
             <Badge variant={statusVariants[project.status]}>
-              {statusLabels[project.status]}
+              {ui.status[project.status]}
             </Badge>
           </div>
           <CardDescription>{project.shortDescription}</CardDescription>

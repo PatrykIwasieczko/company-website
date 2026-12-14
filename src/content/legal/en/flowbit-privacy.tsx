@@ -1,4 +1,5 @@
-import { siteContent } from "@/content/site";
+import { getSiteContent } from "@/content/i18n";
+import type { Locale } from "@/lib/i18n";
 
 const linkClassName =
   "text-foreground underline-offset-4 hover:underline";
@@ -10,8 +11,8 @@ export const flowbitPrivacyMeta = {
     "How FlowBit handles information on Android and iOS — no accounts, no ads, local-only workout data.",
 } as const;
 
-export function FlowbitPrivacyPolicy() {
-  const { owner } = siteContent;
+export function FlowbitPrivacyPolicy({ locale }: { locale: Locale }) {
+  const { owner } = getSiteContent(locale);
 
   return (
     <div className="mt-10 space-y-8 text-muted-foreground">

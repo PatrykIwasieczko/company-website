@@ -1,10 +1,10 @@
-import type { Project } from "@/content/types";
-import { projects } from "@/content/projects";
 import { ProjectCard } from "@/components/projects/project-card";
-import { siteContent } from "@/content/site";
+import { getProjects, getSiteContent } from "@/content/i18n";
+import type { Locale } from "@/lib/i18n";
 
-export function Projects() {
-  const { projects: projectsSection } = siteContent;
+export function Projects({ locale }: { locale: Locale }) {
+  const { projects: projectsSection } = getSiteContent(locale);
+  const projects = getProjects(locale);
 
   return (
     <section id="projects" className="scroll-mt-16 border-t border-border/60">
@@ -18,7 +18,11 @@ export function Projects() {
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              locale={locale}
+            />
           ))}
         </div>
       </div>

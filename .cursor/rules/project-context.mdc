@@ -26,20 +26,27 @@ Next.js 16 (App Router) · Tailwind v4 · shadcn/ui · TypeScript · Vitest + RT
 
 | Purpose | Location |
 |---------|----------|
-| Site-wide copy | `src/content/site.ts` |
-| Projects list | `src/content/projects.ts` |
+| Locale helpers | `src/lib/i18n.ts` |
+| Content getters | `src/content/i18n.ts` |
+| Site copy (en/pl) | `src/content/site/{en,pl}.ts` |
+| Projects (en/pl) | `src/content/projects/{en,pl}.ts` |
+| UI chrome (en/pl) | `src/content/ui/{en,pl}.ts` |
+| Legal (en/pl) | `src/content/legal/{en,pl}/` |
 | Types | `src/content/types.ts` |
+| Locale redirect | `src/proxy.ts` |
 | Theme / cyberpunk palette | `src/app/globals.css` |
 | Project images | `public/projects/` |
 
 ## Routes
 
-- `/` — single-page home (Hero, About, Projects, Contact)
-- `/projects/[slug]` — project detail
-- `/projects/[slug]/privacy` · `/projects/[slug]/terms` — per-app legal pages
-- `/privacy` — site-wide privacy policy
+Locales: `en` (default), `pl`. Unprefixed URLs redirect via proxy.
 
-Current projects: **flowbit**, **no-wez-zgadnij**
+- `/[locale]` — single-page home (Hero, About, Projects, Contact)
+- `/[locale]/projects/[slug]` — project detail
+- `/[locale]/projects/[slug]/privacy` · `/[locale]/projects/[slug]/terms` — per-app legal pages
+- `/[locale]/privacy` — site-wide privacy policy
+
+Current projects: **upkeep**, **flowbit**, **no-wez-zgadnij**
 
 ## Design
 
@@ -47,12 +54,12 @@ Subtle **cyberpunk** — dark theme, cyan/magenta accents, readable Geist fonts.
 
 ## Conventions
 
-- Edit content in `src/content/`, not hardcoded in components
-- New projects: add to `projects.ts` → routes auto-generate via `generateStaticParams`
+- Edit content in `src/content/` (both `en` and `pl`), not hardcoded in components
+- New projects: add to `projects/en.ts` and `projects/pl.ts` → routes auto-generate via `generateStaticParams`
 - Keep diffs minimal; match existing component/style patterns
 - Run `npm run build` and `npm run test` after substantive changes
 - Do not commit unless asked
 
 ## Next.js note
 
-This repo uses Next.js 16 with breaking changes vs older versions. Check `node_modules/next/dist/docs/` if unsure about APIs.
+This repo uses Next.js 16 with breaking changes vs older versions. Check `node_modules/next/dist/docs/` if unsure about APIs. Locale routing uses `src/proxy.ts` (not middleware).
