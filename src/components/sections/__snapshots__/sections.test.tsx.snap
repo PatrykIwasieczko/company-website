@@ -192,14 +192,11 @@ exports[`Projects > matches snapshot 1`] = `
             data-slot="card"
           >
             <div
-              class="relative aspect-[16/9] overflow-hidden bg-muted/30"
+              class="relative aspect-[4/3] overflow-hidden bg-muted/30"
             >
               <img
                 alt="Upkeep app preview"
-                src="/projects/upkeep.svg"
-              />
-              <div
-                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent"
+                src="/projects/upkeep-icon.png"
               />
             </div>
             <div
@@ -272,14 +269,11 @@ exports[`Projects > matches snapshot 1`] = `
             data-slot="card"
           >
             <div
-              class="relative aspect-[16/9] overflow-hidden bg-muted/30"
+              class="relative aspect-[4/3] overflow-hidden bg-muted/30"
             >
               <img
                 alt="Flowbit app preview"
-                src="/projects/flowbit.svg"
-              />
-              <div
-                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent"
+                src="/projects/flowbit-icon.png"
               />
             </div>
             <div
@@ -352,14 +346,11 @@ exports[`Projects > matches snapshot 1`] = `
             data-slot="card"
           >
             <div
-              class="relative aspect-[16/9] overflow-hidden bg-muted/30"
+              class="relative aspect-[4/3] overflow-hidden bg-muted/30"
             >
               <img
                 alt="No weź zgadnij app preview"
-                src="/projects/no-wez-zgadnij.svg"
-              />
-              <div
-                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent"
+                src="/projects/no-wez-zgadnij-icon.png"
               />
             </div>
             <div

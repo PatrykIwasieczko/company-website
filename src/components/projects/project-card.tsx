@@ -37,15 +37,14 @@ export function ProjectCard({
       className="group block h-full"
     >
       <Card className="h-full overflow-hidden border-border/60 bg-card transition-colors hover:border-primary/50">
-        <div className="relative aspect-[16/9] overflow-hidden bg-muted/30">
+        <div className="relative aspect-[4/3] overflow-hidden bg-muted/30">
           <Image
             src={project.image}
             alt={project.imageAlt}
             fill
-            className="object-cover"
+            className="object-contain p-6"
             sizes="(max-width: 640px) 100vw, 50vw"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
         </div>
 
         <CardHeader>

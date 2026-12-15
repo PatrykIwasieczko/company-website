@@ -65,12 +65,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {ui.backToProjects}
       </Link>
 
-      <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-muted">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted sm:aspect-[16/9]">
         <Image
           src={project.image}
           alt={project.imageAlt}
           fill
-          className="object-cover"
+          className="object-contain p-6 sm:p-10"
           priority
           sizes="(max-width: 768px) 100vw, 768px"
         />
